@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Comments - Contact Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        /* Custom styles for the 'Inter' font and light theme consistency */
+        body {
+            /* MAIN PAGE BACKGROUND: Mint Ice #E8F3F1 */
+            font-family: 'Inter', sans-serif;
+            background-color: #E8F3F1; 
+            /* PRIMARY TEXT COLOR: Charcoal Black #1B1B1B */
+            color: #1B1B1B; 
+        }
+
+        /* Style for non-active links on hover */
+        .nav-link:hover:not(.active) {
+            /* SECONDARY ACCENT: Bright Emerald #01927C */
+            color: #01927C; 
+            transition: color 0.2s ease-in-out;
+        }
+        /* Style for the currently active link */
+        .active {
+            /* PRIMARY ACCENT: Emerald Deep #046D5D */
+            color: #046D5D; 
+        }
+        
+        /* Custom utility classes (defined in JS config too) */
+        .text-primary-accent { color: #046D5D; }
+        .text-secondary-accent { color: #01927C; }
+        .bg-container-bg { background-color: #F8F8F8; }
+        .text-text-dark { color: #1B1B1B; }
+        
+        /* Custom styling for form elements */
+        input[type="text"], input[type="email"], textarea {
+            /* Background: Mint Ice */
+            background-color: #E8F3F1;
+            /* Border: Emerald Deep/50 */
+            border: 1px solid rgba(4, 109, 93, 0.5); 
+            /* Text: Charcoal Black */
+            color: #1B1B1B;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            transition: border-color 0.2s;
+        }
+        input:focus, textarea:focus {
+            /* Focus ring: Bright Emerald */
+            border-color: #01927C;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(1, 146, 124, 0.4); 
+        }
+        /* Modal styling */
+        .modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        /* ---------------------------------- */
+        /* CSS for the Flashing Animation (RETAINED, though not used by the GIF) */
+        /* ---------------------------------- */
+        @keyframes flash-text {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        .flashing-text {
+            animation: flash-text 1.5s infinite alternate; /* 1.5 second cycle, fades in and out */
+            font-size: 1.5rem; 
+            font-weight: 700;
+            color: #046D5D; /* Emerald Deep color */
+        }
+    </style>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                'primary-accent': '#046D5D',     /* Emerald Deep (Darker Green Accent) */
+                'secondary-accent': '#01927C',   /* Bright Emerald (Lighter Green Accent) */
+                'body-bg': '#E8F3F1',           /* Mint Ice (Main Background) */
+                'container-bg': '#F8F8F8',      /* Off White (Containers/Cards) */
+                'text-dark': '#1B1B1B',         /* Charcoal Black (Main Text) */
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-10 bg-container-bg shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="index.html" class="text-2xl font-bold text-primary-accent tracking-wider">
+                    My Digital Portfolio
+                </a>
+                
+                <nav class="hidden md:flex space-x-6 uppercase text-sm font-semibold">
+                    <a href="index.html" class="nav-link font-medium text-text-dark">HOME</a>
+                    <a href="mybiodata.html" class="nav-link font-medium text-text-dark">BIODATA</a>
+                    <a href="myportfolio.html" class="nav-link font-medium text-text-dark">PORTFOLIO</a>
+                    <a href="myvideo.html" class="nav-link font-medium text-text-dark">VIDEO</a>
+                    <a href="mycomments.html" class="nav-link font-medium active text-text-dark">CONTACT</a>
+                </nav>
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-secondary-accent">
+                    <svg class="h-6 w-6 text-text-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-container-bg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                <a href="index.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-text-dark hover:bg-primary-accent/10">Homepage</a>
+                <a href="mybiodata.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-text-dark hover:bg-primary-accent/10">My Biodata</a>
+                <a href="myportfolio.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-text-dark hover:bg-primary-accent/10">My Portfolio</a>
+                <a href="myvideo.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-text-dark hover:bg-primary-accent/10">My Video</a>
+                <a href="mycomments.html" class="nav-link active block px-3 py-2 rounded-md text-base font-medium text-text-dark hover:bg-primary-accent/10">Your Comments</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h1 class="text-4xl font-extrabold text-text-dark mb-4 text-center">
+            Connect & Leave a Comment
+        </h1>
+        <p class="text-lg text-text-dark/70 mb-10 text-center">
+            Use the form below to send a message, inquiry, or feedback.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <div class="md:col-span-1 bg-container-bg p-8 rounded-xl shadow-2xl">
+                <h2 class="text-2xl font-semibold mb-4 text-text-dark">Send Me a Message</h2>
+                
+                <form id="commentForm" class="space-y-4">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-text-dark/80 mb-1">Your Name</label>
+                        <input type="text" id="name" name="name" required 
+                                placeholder="e.g., Jane Doe" class="w-full">
+                    </div>
+                    
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-text-dark/80 mb-1">Your Email</label>
+                        <input type="email" id="email" name="email" required 
+                                placeholder="e.g., example@domain.com" class="w-full">
+                    </div>
+                    
+                    <div>
+                        <label for="comment" class="block text-sm font-medium text-text-dark/80 mb-1">Comment / Message</label>
+                        <textarea id="comment" name="comment" rows="4" required 
+                                  placeholder="Type your message here..." class="w-full"></textarea>
+                    </div>
+                    
+                    <button type="submit" 
+                            class="w-full bg-secondary-accent hover:bg-opacity-80 text-text-dark font-semibold py-3 rounded-lg shadow-lg transition duration-300 flex items-center justify-center space-x-2">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                        <span>Submit Comment</span>
+                    </button>
+                    <p id="error-message" class="text-red-600 text-sm mt-2 hidden">Please fill out all required fields.</p>
+                </form>
+            </div>
+
+            <div class="md:col-span-1 space-y-6">
+                
+                <div class="bg-container-bg p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-semibold mb-3 border-b border-gray-300 pb-2 text-text-dark">Direct Contact</h3>
+                    <div class="space-y-3">
+                        <p class="flex items-center text-text-dark/80"><i data-lucide="mail" class="w-5 h-5 mr-3 text-secondary-accent"></i>armierabalqis15@gmail.com</p>
+                        <p class="flex items-center text-text-dark/80"><i data-lucide="phone" class="w-5 h-5 mr-3 text-secondary-accent"></i> +601126680615(WhatsApp)</p>
+                        <p class="flex items-center text-text-dark/80"><i data-lucide="map-pin" class="w-5 h-5 mr-3 text-secondary-accent"></i> Labuan, Malaysia</p>
+                    </div>
+                </div>
+
+                <div class="bg-container-bg p-6 rounded-xl shadow-lg">
+                    <h3 class="text-xl font-semibold mb-3 border-b border-gray-300 pb-2 text-text-dark">Social Media</h3>
+                    <div class="flex space-x-6">
+                        <a href="https://www.linkedin.com/in/armiera-balqis-binti-amrin-ab7574296?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B6PMYQw1ZSCeu4Nzrf0q1cA%3D%3D" target="_blank" class="text-text-dark/70 hover:text-secondary-accent transition duration-200" title="LinkedIn">
+                            <i data-lucide="linkedin" class="w-8 h-8"></i>
+                        </a>
+                        <a href="https://instagram.com/yourprofile" target="_blank" class="text-text-dark/70 hover:text-secondary-accent transition duration-200" title="Instagram">
+                            <i data-lucide="instagram" class="w-8 h-8"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="mt-6 text-center pt-4">
+					<img src="Flash Animation/Flash-Animation.gif" alt="Thank You Animation" width="250" height="100" class="mx-auto block">
+                    <p class="text-sm text-text-dark/70 mt-1">For visiting my profile and portfolio.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="statusModal" class="modal fixed inset-0 bg-text-dark bg-opacity-70 z-50 flex items-center justify-center opacity-0 invisible" aria-modal="true" role="dialog">
+        <div class="bg-container-bg p-8 rounded-xl shadow-2xl max-w-sm w-full transform scale-95 transition-transform duration-300">
+            <div class="text-center">
+                <div id="modal-icon" class="mx-auto mb-4">
+                    </div>
+                <h3 id="modal-title" class="text-xl font-bold text-text-dark mb-3"></h3>
+                <p id="modal-message" class="text-text-dark/80 mb-6"></p>
+                <button onclick="closeModal()" class="bg-secondary-accent hover:bg-opacity-90 text-text-dark font-semibold py-2 px-6 rounded-lg transition duration-300">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <footer class="bg-container-bg py-6 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-text-dark/70 text-sm">
+            <p>&copy; 2025 [ARMIERA BALQIS]. Multimedia Web Programming Assignment.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Global function to show the custom modal
+        function showModal(title, message, isSuccess) {
+            const modal = document.getElementById('statusModal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalMessage = document.getElementById('modal-message');
+            const modalIcon = document.getElementById('modal-icon');
+            const errorColor = '#EF4444'; // Tailwind red-500 equivalent
+            const successColor = '#01927C'; // Bright Emerald
+
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+
+            // Set icon color based on success/error status
+            const strokeColor = isSuccess ? successColor : errorColor;
+            
+            const iconHtml = isSuccess 
+                ? `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`
+                : `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>`;
+            
+            modalIcon.innerHTML = iconHtml;
+
+            // Show modal
+            modal.classList.remove('invisible', 'opacity-0');
+            modal.classList.add('visible', 'opacity-100');
+        }
+
+        // Global function to hide the custom modal
+        function closeModal() {
+            const modal = document.getElementById('statusModal');
+            modal.classList.remove('visible', 'opacity-100');
+            modal.classList.add('invisible', 'opacity-0');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Icon Initialization
+            lucide.createIcons();
+
+
+            // Form Submission Handling
+            const form = document.getElementById('commentForm');
+            const errorMessage = document.getElementById('error-message');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault(); // Stop default form submission
+
+                // Simple Client-Side Validation
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const comment = document.getElementById('comment').value.trim();
+
+                if (name === '' || email === '' || comment === '') {
+                    errorMessage.classList.remove('hidden');
+                    showModal("Form Error", "Please ensure all fields are filled out before submitting.", false);
+                    return;
+                }
+                
+                errorMessage.classList.add('hidden');
+                
+                // --- Technical Functionality Demonstration (Simulated Server Call) ---
+
+                // Simulate success
+                showModal("Success!", "Thank you for your comment! Your message has been received.", true);
+                
+                // Clear the form fields after successful 'submission'
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>

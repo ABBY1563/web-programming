@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Video - Multimedia Showcase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the 'Inter' font and light theme consistency */
+        body {
+            /* MAIN PAGE BACKGROUND: Mint Ice #E8F3F1 */
+            font-family: 'Inter', sans-serif;
+            background-color: #E8F3F1; 
+            /* PRIMARY TEXT COLOR: Charcoal Black #1B1B1B */
+            color: #1B1B1B; 
+        }
+
+        /* Style for non-active links on hover */
+        .nav-link:hover:not(.active) {
+            /* SECONDARY ACCENT: Bright Emerald #01927C */
+            color: #01927C; 
+            transition: color 0.2s ease-in-out;
+        }
+        /* Style for the currently active link */
+        .active {
+            /* PRIMARY ACCENT: Emerald Deep #046D5D */
+            color: #046D5D; 
+        }
+        
+        /* Custom utility classes */
+        .text-primary-accent { color: #046D5D; }
+        .text-secondary-accent { color: #01927C; }
+        .bg-container-bg { background-color: #F8F8F8; }
+        .text-text-dark { color: #1B1B1B; }
+        
+        /* Custom CSS to maintain 16:9 Aspect Ratio for video embedding (Responsive Video) */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio (9 / 16 * 100) */
+            height: 0;
+            overflow: hidden;
+            border-radius: 0.75rem; /* rounded-xl equivalent */
+            /* Add an emerald border for style */
+            border: 2px solid #046D5D; 
+        }
+
+        .video-container iframe,
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Styling for the centered third video container */
+        .center-video-wrapper {
+            max-width: 600px; /* Limit the width of the centered video */
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                'primary-accent': '#046D5D',     /* Emerald Deep (Darker Green Accent) */
+                'secondary-accent': '#01927C',   /* Bright Emerald (Lighter Green Accent) */
+                'body-bg': '#E8F3F1',            /* Mint Ice (Main Background) */
+                'container-bg': '#F8F8F8',       /* Off White (Containers/Cards) */
+                'text-dark': '#1B1B1B',          /* Charcoal Black (Main Text) */
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-10 bg-container-bg shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="index.html" class="text-2xl font-bold text-primary-accent tracking-wider">
+                    My Digital Portfolio
+                </a>
+                
+                <!-- Desktop Navigation Links - Corrected links to include 'my' prefix for consistency -->
+                <nav class="hidden md:flex space-x-6 uppercase text-sm font-semibold">
+                    <a href="index.html" class="nav-link font-medium text-text-dark">HOME</a>
+                    <a href="mybiodata.html" class="nav-link font-medium text-text-dark">BIODATA</a>
+                    <a href="myportfolio.html" class="nav-link font-medium text-text-dark">PORTFOLIO</a>
+                    <a href="myvideo.html" class="nav-link font-medium active text-text-dark">VIDEO</a>
+                    <a href="mycomments.html" class="nav-link font-medium text-text-dark">CONTACT</a>
+                </nav>
+
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-secondary-accent">
+                    <svg class="h-6 w-6 text-text-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-container-bg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                <a href="index.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-text-dark hover:bg-primary-accent/10">Homepage</a>
+                <a href="mybiodata.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-text-dark hover:bg-primary-accent/10">My Biodata</a>
+                <a href="myportfolio.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-text-dark hover:bg-primary-accent/10">My Portfolio</a>
+                <a href="myvideo.html" class="nav-link active block px-3 py-2 rounded-md text-base font-medium text-text-dark hover:bg-primary-accent/10">My Video</a>
+                <a href="mycomments.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-text-dark hover:bg-primary-accent/10">Your Comments</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h1 class="text-4xl font-extrabold text-text-dark mb-4 text-center">
+            My Multimedia Showcase
+        </h1>
+        <p class="text-lg text-text-dark/70 mb-10 text-center">
+            Featuring three significant project videos that highlight my creativity and technical expertise in multimedia production.
+        </p>
+
+        <section class="bg-container-bg p-6 rounded-xl shadow-2xl">
+            
+            <h2 class="text-2xl font-semibold mb-6 border-b border-gray-300 pb-2 flex items-center space-x-2 text-text-dark">
+                <!-- Icon stroke color is Bright Emerald -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#01927C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 17 5-5-5-5v10z"/></svg>
+                <span>Multimedia Projects</span>
+            </h2>
+
+            <!-- Grid for the first two videos (Side-by-side) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+
+                <!-- Video 1: 2D Animation Folklore (YouTube) -->
+                <div>
+                    <h3 class="text-xl font-medium text-text-dark mb-3 text-primary-accent">2D Animation Folklore</h3>
+                    <div class="video-container shadow-xl">
+                        <iframe 
+                            src="https://www.youtube.com/embed/dWwSKSx2rRo?rel=0" 
+                            title="2D Animation Folklore by ARMIERA BALQIS" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="text-sm text-text-dark/70 mt-3">
+                        A short 2D animation inspired by folklore, created as part of a course project to bring traditional stories into visual form
+                    </p>
+                </div>
+                
+                <!-- Video 2: 3D Animation Advertisement (YouTube) -->
+                <div>
+                    <h3 class="text-xl font-medium text-text-dark mb-3 text-primary-accent">3D Animation Advertisement</h3>
+                    <div class="video-container shadow-xl">
+                        <iframe 
+                            src="https://www.youtube.com/embed/af3ZWQz2Cco?rel=0" 
+                            title="3D Animation Advertisement by ARMIERA BALQIS" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="text-sm text-text-dark/70 mt-3">
+                        A 3D animation advertisement project created to demonstrate visual storytelling, animation techniques, and creative presentation
+                    </p>
+                </div>
+
+            </div>
+            
+            <!-- Third Video: Centered, Local File (Full width on mobile, max 600px wide on desktop) -->
+            <div class="border-t border-gray-300 pt-8 mt-8">
+                <h3 class="text-xl font-medium text-text-dark mb-3 text-primary-accent text-center">Music Video</h3>
+                
+                <div class="center-video-wrapper">
+                    <div class="video-container shadow-2xl">
+                        <!-- 
+                            *** ACTION REQUIRED: REPLACE THIS PLACEHOLDER SRC WITH YOUR ACTUAL VIDEO FILE URL ***
+                            Example: src="my_game_demo.mp4"
+                        -->
+                        <video controls 
+                            poster="assets/Badai Telah Berlalu.jpg" 
+                            title="Game Development Project Demo"
+                            src="assets/music video.mp4" 
+                            class="w-full h-full">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <p class="text-sm text-text-dark/70 mt-3 text-center">
+                        Music video created with After Effects, demonstrating my video editing and motion graphics capabilities.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="bg-container-bg py-6 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-text-dark/70 text-sm">
+            <p>&copy; 2025 [ARMIERA BALQIS]. Multimedia Web Programming Assignment.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

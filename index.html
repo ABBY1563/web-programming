@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage - ARMIERA BALQIS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        /* Custom styles for the 'Inter' font and light theme consistency */
+        body {
+            /* MAIN PAGE BACKGROUND: Mint Ice #E8F3F1 */
+            font-family: 'Inter', sans-serif;
+            background-color: #E8F3F1; 
+            /* PRIMARY TEXT COLOR: Charcoal Black #1B1B1B */
+            color: #1B1B1B; 
+        }
+
+        /* Style for non-active links on hover */
+        .nav-link:hover:not(.active) {
+            /* SECONDARY ACCENT: Bright Emerald #01927C */
+            color: #01927C; 
+            transition: color 0.2s ease-in-out;
+        }
+        /* Style for the currently active link */
+        .active {
+            /* PRIMARY ACCENT: Emerald Deep #046D5D */
+            color: #046D5D; 
+        }
+
+        /* Custom utility classes */
+        .text-highlight { color: #046D5D; } /* Emerald Deep */
+        .text-text-light { color: #E8F3F1; } /* Mint Ice */
+        
+        /* Ensures the hero image is contained within its column */
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* MODIFICATION: Align the image content to the top center of its container */
+            object-position: center top; 
+        }
+
+        /* Ensure smooth movement for CTA button */
+        .cta-button:hover .arrow-icon {
+            transform: translateX(4px);
+        }
+
+        /* Mimic the subtle, light background of the image example */
+        .main-container {
+            /* Off White background inside the Mint Ice body background */
+            background-color: #F8F8F8; 
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            min-height: 90vh; 
+        }
+
+        /* Custom style for the subtle background circles (mimicking the design) */
+        .abstract-decoration {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid #01927C; /* Bright Emerald border */
+            opacity: 0.5;
+            top: 15%;
+            right: 10%;
+        }
+        .abstract-decoration::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: #046D5D; /* Emerald Deep fill */
+            opacity: 0.7;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                'primary-accent': '#046D5D',     /* Emerald Deep (Darker Green Accent) */
+                'secondary-accent': '#01927C',   /* Bright Emerald (Lighter Green Accent) */
+                'body-bg': '#E8F3F1',           /* Mint Ice (Main Background) */
+                'container-bg': '#F8F8F8',      /* Off White (Containers/Cards) */
+                'text-dark': '#1B1B1B',         /* Charcoal Black (Main Text) */
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="z-10 bg-container-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="index.html" class="text-xl font-bold text-text-dark tracking-wider flex items-center space-x-2">
+                    <span class="text-secondary-accent">My Digital Portfolio</span>
+                </a>
+
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-secondary-accent">
+                    <svg class="h-6 w-6 text-text-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+                    </svg>
+                </button>
+
+                <nav class="hidden md:flex space-x-6 uppercase text-sm font-semibold">
+                    <a href="index.html" class="nav-link font-medium active text-text-dark">HOME</a>
+                    <a href="mybiodata.html" class="nav-link font-medium text-text-dark">BIODATA</a>
+                    <a href="myportfolio.html" class="nav-link font-medium text-text-dark">PORTFOLIO</a>
+                    <a href="myvideo.html" class="nav-link font-medium text-text-dark">VIDEO</a>
+                    <a href="mycomments.html" class="nav-link font-medium text-text-dark">CONTACT</a>
+                </nav>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-container-bg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col text-center uppercase text-sm">
+                <a href="index.html" class="nav-link active block px-3 py-2 rounded-md font-medium text-text-dark hover:bg-primary-accent/10">HOME</a>
+                <a href="mybiodata.html" class="nav-link block px-3 py-2 rounded-md font-medium text-text-dark hover:bg-primary-accent/10">BIODATA</a>
+                <a href="myportfolio.html" class="nav-link block px-3 py-2 rounded-md font-medium text-text-dark hover:bg-primary-accent/10">PORTFOLIO</a>
+                <a href="myvideo.html" class="nav-link block px-3 py-2 rounded-md font-medium text-text-dark hover:bg-primary-accent/10">VIDEO</a>
+                <a href="mycomments.html" class="nav-link block px-3 py-2 rounded-md font-medium text-text-dark hover:bg-primary-accent/10">CONTACT</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-center">
+        
+        <div class="main-container grid grid-cols-1 lg:grid-cols-12 w-full p-8 lg:p-16 relative">
+            
+            <div class="hidden md:block abstract-decoration"></div>
+
+            <div class="lg:col-span-5 space-y-8 order-2 lg:order-1 pt-12 lg:pt-0">
+                
+                <div class="space-y-4">
+                    <h1 class="text-5xl sm:text-7xl font-extrabold text-text-dark leading-tight">
+                        Hi, <br>I'm <span class="text-highlight">ARMIERA BALQIS</span>
+                    </h1>
+                    <h2 class="text-xl sm:text-2xl font-light text-text-dark/90">
+                        Multimedia Web Programming student
+                    </h2>
+                </div>
+
+                <a href="myportfolio.html" class="cta-button inline-flex items-center space-x-2 bg-secondary-accent hover:bg-primary-accent text-text-light font-semibold py-3 px-8 rounded-lg shadow-xl transition duration-300 transform hover:scale-[1.03]">
+                    <span>View Portfolio</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5 arrow-icon transition-transform duration-300"></i>
+                </a>
+                
+                <div class="pt-10 flex space-x-4">
+                    <a href="https://www.linkedin.com/in/armiera-balqis-binti-amrin-ab7574296?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B6PMYQw1ZSCeu4Nzrf0q1cA%3D%3D" target="_blank" class="text-text-dark/70 hover:text-secondary-accent transition duration-200" title="LinkedIn">
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                    </a>
+                    <a href="https://www.instagram.com/balqis_armiera?igsh=cm5rYWF6MTFjbWN5" target="_blank" class="text-text-dark/70 hover:text-secondary-accent transition duration-200" title="Instagram">
+                        <i data-lucide="instagram" class="w-6 h-6"></i>
+                    </a>
+                    <span class="text-sm text-text-dark/50 mt-1 ml-4 self-center hidden sm:block">
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="lg:col-span-5 h-full flex items-center justify-center order-1 lg:order-2 min-h-[350px] lg:min-h-full">
+                <div class="w-full h-full rounded-lg overflow-hidden shadow-none">
+                    <img src="assets/my picture.png"
+                         alt="ARMIERA BALQIS"
+                         class="hero-image">
+                </div>
+            </div>
+            
+            <div class="lg:col-span-2 space-y-4 order-3 pt-12 lg:pt-0">
+                
+                <p class="text-md font-bold text-text-dark/80 uppercase tracking-widest">What I Do</p>
+                
+                <div class="text-text-dark space-y-3">
+                    <p class="font-semibold text-lg border-l-4 border-primary-accent pl-3">
+                        A Multimedia Web Programming student who enjoys building and exploring creative web projects
+                    </p>
+                    <p class="text-sm text-text-dark/80">
+                        I enjoy designing simple, functional, and visually pleasing digital experiences while continuously learning and improving.
+                    </p>
+                </div>
+                
+                <div class="pt-6">
+                    <a href="mybiodata.html" class="inline-flex items-center space-x-2 text-secondary-accent hover:text-primary-accent transition duration-300 text-sm font-semibold border-b border-secondary-accent/50 pb-1">
+                        <span>My CV</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5 arrow-icon transition-transform duration-300"></i>
+                    </a>
+                </div>
+
+                <div class="pt-16 text-sm text-text-dark/60 flex items-center justify-end space-x-2">
+                    <span>Let's Chat</span>
+                    <i data-lucide="message-square" class="w-5 h-5 text-secondary-accent"></i>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-body-bg py-6 mt-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-text-dark/50 text-sm">
+            <p>&copy; 2025 [ARMIERA BALQIS]. Multimedia Web Programming Assignment.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Initialize Lucide icons
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

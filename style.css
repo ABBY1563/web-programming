@@ -1,0 +1,139 @@
+/* CSS Document */
+/* Base styles - Consistent across all pages */
+body {
+    /* MAIN PAGE BACKGROUND: Mint Ice #E8F3F1 */
+    font-family: 'Inter', sans-serif;
+    background-color: #E8F3F1;  
+    /* PRIMARY TEXT COLOR: Charcoal Black #1B1B1B */
+    color: #1B1B1B; 
+}
+
+/* Navigation Styles */
+.nav-link:hover:not(.active) {
+    /* SECONDARY ACCENT: Bright Emerald #01927C */
+    color: #01927C; 
+    transition: color 0.2s ease-in-out;
+}
+.active {
+    /* PRIMARY ACCENT: Emerald Deep #046D5D */
+    color: #046D5D; 
+}
+
+/* Homepage Specific Styles */
+.text-highlight { color: #046D5D; } /* Emerald Deep */
+.text-text-light { color: #E8F3F1; } /* Mint Ice */
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top; 
+}
+.cta-button:hover .arrow-icon {
+    transform: translateX(4px);
+}
+.main-container {
+    background-color: #F8F8F8; 
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    min-height: 90vh; 
+}
+.abstract-decoration {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 2px solid #01927C;
+    opacity: 0.5;
+    top: 15%;
+    right: 10%;
+}
+.abstract-decoration::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 50px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: #046D5D;
+    opacity: 0.7;
+}
+
+/* Biodata Specific Styles */
+.lucide-icon { stroke: #01927C; } /* Bright Emerald for icons in Biodata/Contact */
+.timetable th, .timetable td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #E0E0E0; 
+}
+.timetable th {
+    background-color: #046D5D;
+    color: #F8F8F8; 
+    font-weight: 600;
+}
+.timetable tr:hover {
+    background-color: #F0F0F0;
+}
+.timetable .highlight-cell {
+    background-color: rgba(1, 146, 124, 0.1); 
+    font-weight: 500;
+}
+
+/* Portfolio Specific Styles */
+.project-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15); 
+}
+
+/* Video Specific Styles */
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    height: 0;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    border: 2px solid #046D5D; 
+}
+.video-container iframe,
+.video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Contact Specific Styles */
+input[type="text"], input[type="email"], textarea {
+    background-color: #E8F3F1;
+    border: 1px solid rgba(4, 109, 93, 0.5); 
+    color: #1B1B1B;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    transition: border-color 0.2s;
+}
+input:focus, textarea:focus {
+    border-color: #01927C;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(1, 146, 124, 0.4); 
+}
+.modal {
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+/* Flashing Animation */
+@keyframes flash-text {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+.flashing-text {
+    animation: flash-text 1.5s infinite alternate;
+    font-size: 1.5rem; 
+    font-weight: 700;
+    color: #046D5D;
+}
+
+

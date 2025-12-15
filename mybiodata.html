@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Biodata - Student Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        /* Custom styles for the 'Inter' font and light theme consistency */
+        body {
+            /* MAIN PAGE BACKGROUND: Mint Ice #E8F3F1 */
+            font-family: 'Inter', sans-serif;
+            background-color: #E8F3F1; 
+            /* PRIMARY TEXT COLOR: Charcoal Black #1B1B1B */
+            color: #1B1B1B; 
+        }
+
+        /* Style for non-active links on hover */
+        .nav-link:hover:not(.active) {
+            /* SECONDARY ACCENT: Bright Emerald #01927C */
+            color: #01927C; 
+            transition: color 0.2s ease-in-out;
+        }
+        /* Style for the currently active link */
+        .active {
+            /* PRIMARY ACCENT: Emerald Deep #046D5D */
+            color: #046D5D; 
+        }
+        
+        /* Custom utility classes */
+        .text-primary-accent { color: #046D5D; }
+        .text-secondary-accent { color: #01927C; }
+        .bg-container-bg { background-color: #F8F8F8; }
+        .text-text-dark { color: #1B1B1B; }
+        .lucide-icon { stroke: #01927C; } /* Bright Emerald for icons */
+        
+        /* Custom table styling for the Timetable */
+        .timetable th, .timetable td {
+            padding: 12px;
+            text-align: left;
+            /* Lighter border for light mode */
+            border-bottom: 1px solid #E0E0E0; 
+        }
+        .timetable th {
+            /* Background is the primary accent green for headers */
+            background-color: #046D5D;
+            /* Text is the off-white background color */
+            color: #F8F8F8; 
+            font-weight: 600;
+        }
+        .timetable tr:hover {
+            /* Subtle hover effect on rows */
+            background-color: #F0F0F0;
+        }
+        /* Specific timetable cell highlight */
+        .timetable .highlight-cell {
+             /* Bright Emerald translucent fill */
+            background-color: rgba(1, 146, 124, 0.1); 
+            font-weight: 500;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                'primary-accent': '#046D5D',     /* Emerald Deep (Darker Green Accent) */
+                'secondary-accent': '#01927C',   /* Bright Emerald (Lighter Green Accent) */
+                'body-bg': '#E8F3F1',           /* Mint Ice (Main Background) */
+                'container-bg': '#F8F8F8',      /* Off White (Containers/Cards) */
+                'text-dark': '#1B1B1B',         /* Charcoal Black (Main Text) */
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-10 bg-container-bg shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="index.html" class="text-2xl font-bold text-primary-accent tracking-wider">
+                    My Digital Portfolio
+                </a>
+                
+                <nav class="hidden md:flex space-x-6 uppercase text-sm font-semibold">
+                    <a href="index.html" class="nav-link font-medium text-text-dark">HOME</a>
+                    <a href="mybiodata.html" class="nav-link font-medium active text-text-dark">BIODATA</a>
+                    <a href="myportfolio.html" class="nav-link font-medium text-text-dark">PORTFOLIO</a>
+                    <a href="myvideo.html" class="nav-link font-medium text-text-dark">VIDEO</a>
+                    <a href="mycomments.html" class="nav-link font-medium text-text-dark">CONTACT</a>
+                </nav>
+
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-secondary-accent">
+                    <svg class="h-6 w-6 text-text-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-container-bg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                <a href="index.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-text-dark hover:bg-primary-accent/10">Homepage</a>
+                <a href="mybioadata.html" class="nav-link active block px-3 py-2 rounded-md text-base font-medium text-text-dark hover:bg-primary-accent/10">My Biodata</a>
+                <a href="myportfolio.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-text-dark hover:bg-primary-accent/10">My Portfolio</a>
+                <a href="myvideo.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-text-dark hover:bg-primary-accent/10">My Video</a>
+                <a href="mycomments.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium text-text-dark hover:bg-primary-accent/10">Your Comments</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h1 class="text-4xl font-extrabold text-text-dark mb-8 text-center sm:text-left">My Biodata: Profile and Details</h1>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <div class="lg:col-span-1 space-y-8">
+                
+                <div class="bg-container-bg p-8 rounded-xl shadow-2xl text-center">
+                    <img src="assets/profile picture.png" 
+                            alt="Student Profile Picture" 
+                            class="w-32 h-32 rounded-full mx-auto mb-4 object-cover ring-4 ring-primary-accent">
+                    
+                    <h2 class="text-3xl font-bold text-text-dark mb-2">ARMIERA BALQIS </h2>
+                    <p class="text-primary-accent font-medium">Bachelor of IT in Multimedia Technology Student</p>
+                </div>
+
+                <div class="bg-container-bg p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-semibold mb-3 border-b border-gray-300 pb-2 text-text-dark">Profile Summary</h3>
+                    <p class="text-text-dark/80">
+                        I am currently pursuing a Bachelor of IT in Multimedia Technology, where I enjoy working on digital projects that combine technical structure and creative thinking. My learning process involves experimenting with web technologies, refining ideas, and improving through hands-on practice.
+
+                    </p>
+                </div>
+                
+                <div class="bg-container-bg p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-semibold mb-4 border-b border-gray-300 pb-2 text-text-dark">Skills & Interests</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        
+                        <div class="flex items-center space-x-2 text-text-dark">
+                            <i data-lucide="code" class="w-5 h-5 lucide-icon"></i> 
+                            <span>Effective Communication </span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-text-dark">
+                            <i data-lucide="zap" class="w-5 h-5 lucide-icon"></i>
+                            <span>Computer Skills</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-text-dark">
+                            <i data-lucide="layout-grid" class="w-5 h-5 lucide-icon"></i>
+                            <span>Creative Thinking</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-text-dark">
+                            <i data-lucide="palette" class="w-5 h-5 lucide-icon"></i>
+                            <span>Problem-Solving Skills</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-text-dark">
+                            <i data-lucide="cpu" class="w-5 h-5 lucide-icon"></i>
+                            <span>Time Management</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-text-dark">
+                            <i data-lucide="book-open" class="w-5 h-5 lucide-icon"></i>
+                            <span>Technical Writing</span>
+                        </div>
+                        
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="lg:col-span-2 space-y-8">
+                
+                <div class="bg-container-bg p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-semibold mb-3 border-b border-gray-300 pb-2 text-text-dark">Experience & Education</h3>
+                    <ol class="relative border-l border-primary-accent space-y-6 ml-2">                
+                        <li class="mb-4 ml-4">
+                            <div class="absolute w-3 h-3 bg-secondary-accent rounded-full mt-1.5 -left-1.5 border border-container-bg"></div>
+                            <time class="mb-1 text-sm font-semibold leading-none text-primary-accent">2023 - Present</time>
+                            <h4 class="text-lg font-bold text-text-dark">Bachelor of IT in Multimedia Technology</h4>
+                            <p class="text-sm text-text-dark/80">Universiti Malaysia Sabah (UMS) Labuan Campus</p>
+                        </li>
+                        
+                        <li class="mb-4 ml-4">
+                            <div class="absolute w-3 h-3 bg-secondary-accent rounded-full mt-1.5 -left-1.5 border border-container-bg"></div>
+                            <time class="mb-1 text-sm font-semibold leading-none text-primary-accent">Aug 2025 - Sep 2025</time>
+                            <h4 class="text-lg font-bold text-text-dark">Game Development Project</h4>
+                            <p class="text-sm text-text-dark/80">Developed and finalized a functional prototype for a survival game, focusing on core gameplay mechanics and visual assets.</p>
+                        </li>
+
+                        <li class="mb-4 ml-4">
+                            <div class="absolute w-3 h-3 bg-secondary-accent rounded-full mt-1.5 -left-1.5 border border-container-bg"></div>
+                            <time class="mb-1 text-sm font-semibold leading-none text-primary-accent">Oct 2023 - Jan 2024</time>
+                            <h4 class="text-lg font-bold text-text-dark">E-commerce Website Design & Branding</h4>
+                            <p class="text-sm text-text-dark/80">Designed and developed the user interface and visual branding for the e-commerce website.</p>
+                        </li>
+
+                        <li class="ml-4">
+                            <div class="absolute w-3 h-3 bg-secondary-accent rounded-full mt-1.5 -left-1.5 border border-container-bg"></div>
+                            <time class="mb-1 text-sm font-semibold leading-none text-primary-accent">2021 - 2023</time>
+                            <h4 class="text-lg font-bold text-text-dark">Pre-University Studies (STPM equivalent)</h4>
+                            <p class="text-sm text-text-dark/80">Matriks Labuan, Labuan Federal Territory</p>
+                        </li>
+                    </ol>
+                </div>
+                
+                <div class="bg-container-bg p-6 rounded-xl shadow-lg overflow-x-auto">
+                    <h3 class="text-2xl font-semibold mb-4 border-b border-gray-300 pb-2 text-text-dark">Current Semester Timetable</h3>
+                    <table class="w-full timetable border-collapse">
+                        <thead>
+                            <tr>
+
+                                <th>Time</th>
+                                <th>Monday</th>
+                                <th>Tuesday</th>
+                                <th>Wednesday</th>
+                                <th>Thursday</th>
+                                <th>Friday</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>8:00 - 10:00</td>
+                                <td></td>
+                                <td class="highlight-cell">IM32303 Computer Grafic</td>
+                                <td class="highlight-cell">IT32603 Augmented reality</td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>9:00 - 11:00</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="highlight-cell">IM22503 Web Programming</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>10:00 - 12:00</td>
+                                <td class="highlight-cell">IP00203 Artifical Intelligence</td>
+                                <td>Computer Grafic Tutorial</td>
+                                
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>12:00 - 14:00</td>
+                                <td colspan="5" class="text-center text-text-dark/60">Lunch Break</td>
+                            </tr>
+                            <tr>
+                                <td>14:00 - 16:00</td>
+                                <td></td>
+                                <td class="highlight-cell">IT32503 Cyber Security</td>
+                                <td>Web Programming Tutorial</td>
+                                <td>Augmented reality Tutorial</td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-sm text-text-dark/50 mt-4">*Timetable is subject to change based on the university schedule.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-container-bg py-6 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-text-dark/70 text-sm">
+            <p>&copy; 2025 [ARMIERA BALQIS]. Multimedia Web Programming Assignment.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Initialize Lucide icons
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
